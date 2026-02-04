@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Funny Date Prompt</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      background-image: url('romantic-bg.jpg'); /* Replace with your image */
+      background-size: cover;       /* Ensures image covers entire screen */
+      background-position: center;  /* Centers the image */
+      background-repeat: no-repeat; /* Prevents tiling */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      color: #333;
+    }
+
+    #dateLink {
+      display: inline-block;
+      padding: 15px 30px;
+      background-color: rgba(255, 182, 193, 0.9); /* Light pink box */
+      border: 2px solid #333;
+      border-radius: 10px;
+      text-decoration: none;
+      font-size: 18px;
+      font-weight: bold;
+      color: #333;
+      transition: transform 0.2s ease, background-color 0.3s ease;
+    }
+
+    #dateLink:hover {
+      transform: scale(1.1);
+      background-color: pink;
+    }
+
+    #popup {
+      display: none;
+      border: 2px solid #333;
+      padding: 20px;
+      width: 300px;
+      margin-top: 20px;
+      background: rgba(255, 255, 255, 0.9); /* Transparent white */
+      position: relative;
+      border-radius: 10px;
+    }
+
+    button {
+      padding: 10px 20px;
+      margin: 10px;
+      cursor: pointer;
+      background-color: lightpink;
+      border: none;
+      border-radius: 5px;
+      font-weight: bold;
+      transition: transform 0.2s ease;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+    }
+
+    #noBtn {
+      position: absolute;
+    }
+  </style>
+</head>
+<body>
+  <a href="#" id="dateLink">Click me 💌</a>
+
+  <div id="popup">
+    <p>Can we go on a date?</p>
+    <button id="yesBtn">Yes</button>
+    <button id="noBtn">No</button>
+  </div>
+
+  <script>
+    const link = document.getElementById('dateLink');
+    const popup = document.getElementById('popup');
+    const noBtn = document.getElementById('noBtn');
+    const yesBtn = document.getElementById('yesBtn');
+
+    link.addEventListener('click', function(e) {
+      e.preventDefault();
+      popup.style.display = 'block';
+    });
+
+    yesBtn.addEventListener('click', function() {
+      alert("Thank you for saying yes!! 🙂 Get ready, I will pick you at 7PM ❤️");
+    });
+
+    noBtn.addEventListener('mouseover', function() {
+      // Move the "No" button randomly
+      const popupRect = popup.getBoundingClientRect();
+      const maxX = popupRect.width - noBtn.offsetWidth;
+      const maxY = popupRect.height - noBtn.offsetHeight;
+
+      const randomX = Math.floor(Math.random() * maxX);
+      const randomY = Math.floor(Math.random() * maxY);
+
+      noBtn.style.left = randomX + "px";
+      noBtn.style.top = randomY + "px";
+    });
+  </script>
+</body>
+</html>
